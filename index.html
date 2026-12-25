@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>كادر — استوديو الكلام على الفيديو</title>
+  <meta name="description" content="استوديو كادر: كلامك يتكتب على الفيديو بخط عربي واضح، وقص للسكتات، وتصدير 9:16 — كله جوه المتصفح." />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">
+        <img src="logo.svg" alt="" width="30" height="30" />
+      </span>
+      <div class="brand-text">
+        <strong>كادر</strong>
+        <span>كلامك يتكتب على الفيديو</span>
+      </div>
+    </div>
+    <div class="status-pill" id="healthPill" title="حالة الخدمات الاختيارية">
+      <span class="dot"></span><span id="healthText">بفحص المتصفح…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="stage-head">
+        <h2>المعاينة</h2>
+        <span class="hint" id="stageHint">ارفع ملف الأول</span>
+      </div>
+
+      <div class="player" id="playerWrap">
+        <video id="player" playsinline controls hidden></video>
+        <div class="player-empty" id="playerEmpty">
+          <img src="logo.svg" alt="" width="46" height="46" />
+          <p>هنا هيظهر الفيديو بعد المعاينة</p>
+        </div>
+      </div>
+
+      <div class="progress-card" id="progressCard" hidden>
+        <div class="progress-top">
+          <span id="stageLabel">بجهّز…</span>
+          <span id="percentLabel">0%</span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      </div>
+
+      <div class="alert" id="alertBox" hidden></div>
+
+      <div class="stage-actions" id="stageActions" hidden>
+        <a class="btn ghost" id="downloadBtn" download>تنزيل الفيديو</a>
+        <button class="btn subtle" id="againBtn" type="button">غيّر الستايل</button>
+      </div>
+
+      <details class="transcript" id="transcriptBox" hidden>
+        <summary>النص اللي اتكتب على الفيديو <span id="engineTag"></span></summary>
+        <ol id="transcriptList"></ol>
+      </details>
+    </section>
+
+    <section class="panel">
+      <div class="step" data-step="1">
+        <div class="step-head"><span class="num">١</span><h3>هات الفيديو</h3></div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="ارفع فيديو أو صوت">
+          <input type="file" id="fileInput" accept="video/*,audio/*" hidden />
+          <div class="dz-inner" id="dzInner">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" stroke-linecap="round"/>
+            </svg>
+            <p class="dz-title">اسحب الملف هنا أو اضغط</p>
+            <p class="dz-sub">mp4 · mov · mp3 · wav · m4a</p>
+          </div>
+          <div class="file-card" id="fileCard" hidden>
+            <div class="file-name" id="fileName"></div>
+            <div class="file-meta" id="fileMeta"></div>
+          </div>
+        </div>
+
+        <div class="import">
+          <label for="linkInput">أو نزّل من لينك</label>
+          <div class="import-row">
+            <input id="linkInput" type="url" inputmode="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" />
+            <button class="btn subtle" id="linkBtn" type="button">نزّل</button>
+          </div>
+          <p class="tiny" id="linkHint">يوتيوب · تيك توك · إنستجرام · فيسبوك · Vimeo · Dailymotion — للفيديوهات المتاحة من غير تسجيل دخول.</p>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-head"><span class="num">٢</span><h3>اختار الشكل</h3></div>
+
+        <div class="styles" id="styles">
+          <button class="style-card active" data-style="neon" type="button">
+            <span class="mini mini-neon"><b>نيون</b></span>
+            <span class="style-name">نيون</span>
+            <span class="style-desc">كلمة بكلمة بتوهج</span>
+          </button>
+          <button class="style-card" data-style="white" type="button">
+            <span class="mini mini-white"><b>أبيض</b></span>
+            <span class="style-name">أبيض</span>
+            <span class="style-desc">نظيف وواضح</span>
+          </button>
+          <button class="style-card" data-style="box" type="button">
+            <span class="mini mini-box"><b>شرائح</b></span>
+            <span class="style-name">شرائح</span>
+            <span class="style-desc">خلفية لكل كلمة</span>
+          </button>
+        </div>
+
+        <div class="options">
+          <label class="switch">
+            <input type="checkbox" id="optSilence" checked />
+            <span class="track"><span class="thumb"></span></span>
+            <span class="switch-label">قص السكتات تلقائيًا</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="optBrand" checked />
+            <span class="track"><span class="thumb"></span></span>
+            <span class="switch-label">اسم «كادر» في الكورنر</span>
+          </label>
+
+          <div class="field">
+            <label for="optWords">كلمات في السطر</label>
+            <select id="optWords">
+              <option value="2">٢</option>
+              <option value="3" selected>٣</option>
+              <option value="4">٤</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="optPos">مكان الكلام</label>
+            <select id="optPos">
+              <option value="bottom" selected>تحت</option>
+              <option value="center">وسط</option>
+              <option value="top">فوق</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="optFit">الفيديو الأفقي</label>
+            <select id="optFit">
+              <option value="blur" selected>حشو مموّه</option>
+              <option value="crop">قص من النص</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="manual" id="manualBox">
+          <summary>عندك النص مكتوب؟ الزقه هنا</summary>
+          <p class="tiny">لو حطيت نص، كادر هيوزّعه على فترات الكلام بدل التفريغ التلقائي.</p>
+          <textarea id="manualText" rows="5" placeholder="اكتب أو الزق الكلام اللي في الملف…"></textarea>
+        </details>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-head"><span class="num">٣</span><h3>شوف وصدّر</h3></div>
+        <button class="btn primary" id="previewBtn" type="button" disabled>
+          <span>اعمل معاينة</span>
+        </button>
+        <button class="btn accent" id="exportBtn" type="button" disabled>
+          <span>صدّر الفيديو الكامل</span>
+        </button>
+        <p class="tiny center">المعاينة أول ٢٥ ثانية بسرعة، والتصدير بيطلع الفيديو كامل 1080×1920. كل الترميز بيحصل على جهازك.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>كادر — الملف بيتعالج جوه المتصفح، ومش بيترفع على سيرفر.</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
